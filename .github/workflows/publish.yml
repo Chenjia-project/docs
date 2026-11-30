@@ -25,7 +25,9 @@ jobs:
 
             - name: Build site
               run: |
+                  set -euo pipefail
                   nix build .#chenjia-docs --print-out-paths | tee store_path
+                  test -s store_path
                   echo "store_path=$(<store_path)" >> "$GITHUB_ENV"
                   find . -mindepth 1 -delete
 

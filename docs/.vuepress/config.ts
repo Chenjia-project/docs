@@ -10,9 +10,16 @@
  */
 
 import { readFileSync, realpathSync, statSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { dirname, join } from 'node:path'
 import { viteBundler } from '@vuepress/bundler-vite'
 import { defineUserConfig } from 'vuepress'
 import { plumeTheme } from 'vuepress-theme-plume'
+
+const require = createRequire(import.meta.url)
+const themeRequire = createRequire(require.resolve('vuepress-theme-plume/package.json'))
+// Resolve from theme context so nested npm layouts (e.g. Renovate lock updates) still resolve auto-imported components.
+const mdPowerRoot = dirname(themeRequire.resolve('vuepress-plugin-md-power/package.json'))
 
 const vueCompilerFs = {
   fileExists(file: string) {
@@ -48,6 +55,16 @@ export default defineUserConfig({
   ],
 
   bundler: viteBundler({
+    viteOptions: {
+      resolve: {
+        alias: [
+          {
+            find: 'vuepress-plugin-md-power/components',
+            replacement: join(mdPowerRoot, 'dist/client/components'),
+          },
+        ],
+      },
+    },
     vuePluginOptions: {
       script: {
         fs: vueCompilerFs,

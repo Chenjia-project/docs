@@ -13,14 +13,14 @@
     "vp-update": "npm dlx vp-update"
   },
   "devDependencies": {
-    "@vuepress/bundler-vite": "2.0.0-rc.31",
+    "@vuepress/bundler-vite": "2.0.0-rc.33",
     "http-server": "14.1.1",
-    "markdownlint-cli": "0.50.0",
-    "sass-embedded": "1.106.1",
+    "markdownlint-cli": "0.50.1",
+    "sass-embedded": "1.108.2",
     "typescript": "7.0.2",
-    "vue": "3.5.44",
-    "vuepress": "2.0.0-rc.31",
-    "vuepress-theme-plume": "1.0.0-rc.214"
+    "vue": "3.5.46",
+    "vuepress": "2.0.0-rc.33",
+    "vuepress-theme-plume": "1.0.0-rc.220"
   },
   "dependencies": {
     "swiper": "^14.0.5"
